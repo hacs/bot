@@ -29,6 +29,7 @@ type Env = {
   DISCORD_WEBHOOK: string // "new-repositories" channel
   DISCORD_WEBHOOK_BOT: string // "bot" channel
   WEBHOOK_SECRET: string
+  ORGANIZATION: string
   DEBUG?: string
 }
 
