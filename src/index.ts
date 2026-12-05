@@ -7,7 +7,6 @@ export interface Env {
   DISCORD_WEBHOOK: string
   DISCORD_WEBHOOK_BOT: string
   INSTALLATION_ID: string
-  ORGANIZATION: string
   PRIVATE_KEY: string
   WEBHOOK_SECRET: string
   SENTRY_DSN: string
@@ -39,10 +38,7 @@ export default Sentry.withSentry(
       env: Env,
       _: ExecutionContext<unknown>,
     ): Promise<Response> {
-      if (
-        request.method === 'POST' &&
-        request.cf?.asOrganization === env.ORGANIZATION
-      ) {
+      if (request.method === 'POST') {
         return handleRequest(request, env)
       } else {
         return new Response(null, { status: 403 })
