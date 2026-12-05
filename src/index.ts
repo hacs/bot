@@ -39,9 +39,11 @@ export default Sentry.withSentry(
       env: Env,
       _: ExecutionContext<unknown>,
     ): Promise<Response> {
+      const organization = request.cf?.asOrganization
       if (
         request.method === 'POST' &&
-        request.cf?.asOrganization === env.ORGANIZATION
+        organization &&
+        env.ORGANIZATION.split(';').some((org) => org.trim() === organization)
       ) {
         return handleRequest(request, env)
       } else {
